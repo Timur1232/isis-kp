@@ -321,9 +321,9 @@ MES2300-24. Данные устройства являются функцион�
 сети в условиях логической сегментации на 16 рабочих групп.
 
 С учётом требования технического задания о возможности расширения сети, в проекте
-используется пять коммутаторов уровня доступа MES2300-24. При суммарной ёмкости
-120 портов 10/100/1000BASE-T (5 × 24) для подключения 91 рабочей станции
-обеспечивается резерв порядка 29 свободных портов,
+используется десять коммутаторов уровня доступа MES2300-24. При суммарной ёмкости
+240 портов 10/100/1000BASE-T для подключения 91 рабочей станции и 91 телефона соответственно
+обеспечивается резерв порядка 58 свободных портов,
 распределённых по коммутаторам. Данный запас позволяет подключать дополнительные
 рабочие станции при расширении штата сотрудников без установки нового
 коммутационного оборудования. Распределение рабочих мест по коммутаторам доступа
@@ -358,37 +358,41 @@ MES2300-24. Данные устройства являются функцион�
 )
 #V()
 
-В качестве магистрального коммутатора (уровня распределения)
-выбрано устройство Eltex MES3300-16F. Данный коммутатор имеет 12 портов
-1000BASE-X (SFP), 4 комбинированных порта и 4 порта 10G и позволяет объединить все коммутаторы доступа. Наличие развитых
-функций третьего уровня (L3), включая поддержку динамической маршрутизации
-(OSPF, RIPv2), позволяет возложить на магистральный коммутатор задачу
-маршрутизации трафика между VLAN, снизив нагрузку на пограничное оборудование и
-обеспечив высокую скорость обмена данными между рабочими группами.
+В качестве магистрального коммутатора (уровня распределения) выбран коммутатор
+той же серии, так как он может работать на уровне L3 и имеет достаточную
+скорость с запасом для работы предприятия.
 
-#V()
-#figure(
-  table(
-    columns: (1fr, 1.5fr),
-    table.header(
-      [*Параметр*], [*Значение*]
-    ),
-    [Тип сети], [Gigabit Ethernet / 10 Gigabit Ethernet],
-    [Количество базовых портов], [12 × 1000BASE-X/100BASE-FX (SFP)],
-    [Дополнительные порты], [4 × Combo 10/100/1000BASE-T/1000BASE-X\ 4 × 10GBASE-R (SFP+)/1000BASE-X],
-    [Порт управления], [1 × 10/100/1000BASE-T (OOB)],
-    [Поддерживаемые стандарты], [IEEE 802.3, IEEE 802.3u, IEEE 802.3z, IEEE 802.3ab, IEEE 802.3ae],
-    [Функции L2], [STP/RSTP/MSTP, ERPS, LAG/LACP, Private VLAN, Q-in-Q],
-    [Функции L3], [Статические маршруты, RIPv2, OSPFv2/v3, IS-IS, BGP, VRRP, ECMP],
-    [Безопасность], [ACL (L2-L4), IP Source Guard, Dynamic ARP Inspection, 802.1x],
-    [Управление], [CLI, Web-интерфейс, SNMP, Telnet, SSH, Syslog],
-    [Электропитание], [100–240 В AC, 50–60 Гц; 36–72 В DC\ Максимальная потребляемая мощность: 37 Вт],
-    [Габариты (Ш × В × Г)], [430 × 44 × 305 мм],
-    [Масса], [4,89 кг],
-  ),
-  caption: [Технические характеристики коммутатора агрегации MES3300-16F]
-)
-#V()
+// В качестве магистрального коммутатора (уровня распределения)
+// выбрано устройство Eltex MES3300-16F. Данный коммутатор имеет 12 портов
+// 1000BASE-X (SFP), 4 комбинированных порта и 4 порта 10G и позволяет объединить все коммутаторы доступа. Наличие развитых
+// функций третьего уровня (L3), включая поддержку динамической маршрутизации
+// (OSPF, RIPv2), позволяет возложить на магистральный коммутатор задачу
+// маршрутизации трафика между VLAN, снизив нагрузку на пограничное оборудование и
+// обеспечив высокую скорость обмена данными между рабочими группами.
+
+// #V()
+// #figure(
+//   table(
+//     columns: (1fr, 1.5fr),
+//     table.header(
+//       [*Параметр*], [*Значение*]
+//     ),
+//     [Тип сети], [Gigabit Ethernet / 10 Gigabit Ethernet],
+//     [Количество базовых портов], [12 × 1000BASE-X/100BASE-FX (SFP)],
+//     [Дополнительные порты], [4 × Combo 10/100/1000BASE-T/1000BASE-X\ 4 × 10GBASE-R (SFP+)/1000BASE-X],
+//     [Порт управления], [1 × 10/100/1000BASE-T (OOB)],
+//     [Поддерживаемые стандарты], [IEEE 802.3, IEEE 802.3u, IEEE 802.3z, IEEE 802.3ab, IEEE 802.3ae],
+//     [Функции L2], [STP/RSTP/MSTP, ERPS, LAG/LACP, Private VLAN, Q-in-Q],
+//     [Функции L3], [Статические маршруты, RIPv2, OSPFv2/v3, IS-IS, BGP, VRRP, ECMP],
+//     [Безопасность], [ACL (L2-L4), IP Source Guard, Dynamic ARP Inspection, 802.1x],
+//     [Управление], [CLI, Web-интерфейс, SNMP, Telnet, SSH, Syslog],
+//     [Электропитание], [100–240 В AC, 50–60 Гц; 36–72 В DC\ Максимальная потребляемая мощность: 37 Вт],
+//     [Габариты (Ш × В × Г)], [430 × 44 × 305 мм],
+//     [Масса], [4,89 кг],
+//   ),
+//   caption: [Технические характеристики коммутатора агрегации MES3300-16F]
+// )
+// #V()
 
 Для обеспечения связи с глобальной сетью и организации защищенного периметра
 выбран сервисный маршрутизатор Eltex ESR-1700.
@@ -485,6 +489,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                  [Маршрутизатор DMZ],   [J206.13.1], [192.168.0.1],    [--],        [Шлюз DMZ],
                  [Маршрутизатор WAN],   [J206.14.1], [89.208.181.222], [--],        [ISP],
 
+    // Sw2 -> 6
     rs(6)[205], rs(6)[РГ-20/Администрация], [J205.1.1], [192.168.20.10], [Sw2-Fa0/1], [Админ],
                                             [J205.1.2], [192.168.20.11], [Sw7-Fa0/1], [Телефон админа],
                                             [J205.2.1], [192.168.20.12 -- 192.168.20.253], [Sw2-Fa0/2], [],
@@ -498,6 +503,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                             [J205.6.1], [192.168.20.12 -- 192.168.20.253], [Sw2-Fa0/6], [],
                                             [J205.6.2], [192.168.20.12 -- 192.168.20.253], [Sw7-Fa0/6], [],
 
+    // Sw3 -> 3
     rs(3)[209], rs(3)[РГ-30/Приемная], [J209.1.1], [192.168.30.10], [Sw3-Fa0/2], [Секретарь],
                                        [J209.1.2], [192.168.30.11], [Sw8-Fa0/2], [Телефон секретаря],
                                        [J209.2.1], [192.168.30.12 -- 192.168.30.253], [Sw3-Fa0/3], [],
@@ -505,6 +511,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                        [J209.3.1], [192.168.30.12 -- 192.168.30.253], [Sw3-Fa0/4], [],
                                        [J209.3.2], [192.168.30.12 -- 192.168.30.253], [Sw8-Fa0/4], [],
 
+    // Sw3 -> 10
     rs(7)[208], rs(7)[РГ-40/Руководство], [J208.1.1], [192.168.40.10], [Sw3-Fa0/9], [Директор],
                                           [J208.1.2], [192.168.40.11], [Sw9-Fa0/9], [Телефон директора],
                                           [J208.2.1], [192.168.40.12], [Sw3-Fa0/10], [Зам. директора],
@@ -520,6 +527,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                           [J208.7.1], [192.168.40.14 -- 192.168.40.253], [Sw3-Fa0/15], [],
                                           [J208.7.2], [192.168.40.14 -- 192.168.40.253], [Sw9-Fa0/15], [],
 
+    // Sw2 -> 13
     rs(7)[207], rs(7)[РГ-50/Управление сетью], [J207.1.1], [192.168.50.10 -- 192.168.50.253], [Sw2-Fa0/9], [],
                                                [J207.1.2], [192.168.50.10 -- 192.168.50.253], [Sw7-Fa0/9], [],
                                                [J207.2.1], [192.168.50.10 -- 192.168.50.253], [Sw2-Fa0/10], [],
@@ -535,6 +543,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                                [J207.7.1], [192.168.50.10 -- 192.168.50.253], [Sw2-Fa0/15], [],
                                                [J207.7.2], [192.168.50.10 -- 192.168.50.253], [Sw7-Fa0/15], [],
 
+    // Sw3 -> 17
     rs(7)[210], rs(7)[РГ-60/Бухгалтерия], [J210.1.1], [192.168.60.10 -- 192.168.60.253], [Sw3-Fa0/16], [],
                                           [J210.1.2], [192.168.60.10 -- 192.168.60.253], [Sw8-Fa0/16], [],
                                           [J210.2.1], [192.168.60.10 -- 192.168.60.253], [Sw3-Fa0/17], [],
@@ -550,6 +559,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                           [J210.7.1], [192.168.60.10 -- 192.168.60.253], [Sw3-Fa0/22], [],
                                           [J210.7.2], [192.168.60.10 -- 192.168.60.253], [Sw8-Fa0/22], [],
 
+    // Sw6 -> 5
     rs(5)[201], rs(5)[РГ-70/Технический персонал], [J201.1.1], [192.168.70.10 -- 192.168.70.253], [Sw6-Fa0/2], [],
                                                    [J201.1.2], [192.168.70.10 -- 192.168.70.253], [Sw11-Fa0/2], [],
                                                    [J201.2.1], [192.168.70.10 -- 192.168.70.253], [Sw6-Fa0/3], [],
@@ -559,7 +569,9 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                                    [J201.4.1], [192.168.70.10 -- 192.168.70.253], [Sw6-Fa0/5], [],
                                                    [J201.4.2], [192.168.70.10 -- 192.168.70.253], [Sw11-Fa0/5], [],
                                                    [J201.5.1], [192.168.70.10 -- 192.168.70.253], [Sw6-Fa0/6], [],
+                                                   [J201.5.2], [192.168.70.10 -- 192.168.70.253], [Sw11-Fa0/6], [],
 
+    // Sw6 -> 10
     rs(5)[201], rs(5)[РГ-80/Технический персонал], [J201.6.1], [192.168.80.10 -- 192.168.80.253], [Sw6-Fa0/8], [],
                                                    [J201.6.2], [192.168.80.10 -- 192.168.80.253], [Sw11-Fa0/8], [],
                                                    [J201.7.1], [192.168.80.10 -- 192.168.80.253], [Sw6-Fa0/9], [],
@@ -571,6 +583,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                                    [J201.10.1], [192.168.80.10 -- 192.168.80.253], [Sw6-Fa0/12], [],
                                                    [J201.10.2], [192.168.80.10 -- 192.168.80.253], [Sw11-Fa0/12], [],
 
+    // Sw5 -> 5
     rs(5)[202], rs(5)[РГ-90/Технический персонал], [J202.1.1], [192.168.90.10 -- 192.168.90.253], [Sw5-Fa0/2], [],
                                                    [J202.1.2], [192.168.90.10 -- 192.168.90.253], [Sw10-Fa0/2], [],
                                                    [J202.2.1], [192.168.90.10 -- 192.168.90.253], [Sw5-Fa0/3], [],
@@ -582,6 +595,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                                    [J202.5.1], [192.168.90.10 -- 192.168.90.253], [Sw5-Fa0/6], [],
                                                    [J202.5.2], [192.168.90.10 -- 192.168.90.253], [Sw10-Fa0/6], [],
 
+    // Sw5 -> 10
     rs(5)[202], rs(5)[РГ-100/Технический персонал], [J202.6.1], [192.168.100.10 -- 192.168.100.253], [Sw5-Fa0/9], [],
                                                     [J202.6.2], [192.168.100.10 -- 192.168.100.253], [Sw10-Fa0/9], [],
                                                     [J202.7.1], [192.168.100.10 -- 192.168.100.253], [Sw5-Fa0/10], [],
@@ -593,6 +607,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                                     [J202.10.1], [192.168.100.10 -- 192.168.100.253], [Sw5-Fa0/13], [],
                                                     [J202.10.2], [192.168.100.10 -- 192.168.100.253], [Sw10-Fa0/13], [],
 
+    // Sw4 -> 5
     rs(5)[203], rs(5)[РГ-110/Общие пользователи], [J203.1.1], [192.168.110.10 -- 192.168.110.253], [Sw4-Fa0/2], [],
                                                   [J203.1.2], [192.168.110.10 -- 192.168.110.253], [Sw9-Fa0/2], [],
                                                   [J203.2.1], [192.168.110.10 -- 192.168.110.253], [Sw4-Fa0/3], [],
@@ -604,6 +619,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                                   [J203.5.1], [192.168.110.10 -- 192.168.110.253], [Sw4-Fa0/6], [],
                                                   [J203.5.2], [192.168.110.10 -- 192.168.110.253], [Sw9-Fa0/6], [],
 
+    // Sw4 -> 10
     rs(5)[203], rs(5)[РГ-120/Общие пользователи], [J203.6.1], [192.168.120.10 -- 192.168.120.253], [Sw4-Fa0/9], [],
                                                   [J203.6.2], [192.168.120.10 -- 192.168.120.253], [Sw9-Fa0/9], [],
                                                   [J203.7.1], [192.168.120.10 -- 192.168.120.253], [Sw4-Fa0/10], [],
@@ -615,6 +631,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                                   [J203.10.1], [192.168.120.10 -- 192.168.120.253], [Sw4-Fa0/13], [],
                                                   [J203.10.2], [192.168.120.10 -- 192.168.120.253], [Sw9-Fa0/13], [],
 
+    // Sw2 -> 20
     rs(7)[204], rs(7)[РГ-130/Общие пользователи], [J204.1.1], [192.168.130.10 -- 192.168.130.253], [Sw2-Fa0/16], [],
                                                   [J204.1.2], [192.168.130.10 -- 192.168.130.253], [Sw7-Fa0/16], [],
                                                   [J204.2.1], [192.168.130.10 -- 192.168.130.253], [Sw2-Fa0/17], [],
@@ -630,6 +647,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                                   [J204.7.1], [192.168.130.10 -- 192.168.130.253], [Sw2-Fa0/22], [],
                                                   [J204.7.2], [192.168.130.10 -- 192.168.130.253], [Sw7-Fa0/22], [],
 
+    // Sw4 -> 17
     rs(7)[211], rs(7)[РГ-140/Общие пользователи], [J211.1.1], [192.168.140.10 -- 192.168.140.253], [Sw4-Fa0/16], [],
                                                   [J211.1.2], [192.168.140.10 -- 192.168.140.253], [Sw9-Fa0/16], [],
                                                   [J211.2.1], [192.168.140.10 -- 192.168.140.253], [Sw4-Fa0/17], [],
@@ -645,6 +663,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                                   [J211.7.1], [192.168.140.10 -- 192.168.140.253], [Sw4-Fa0/22], [],
                                                   [J211.7.2], [192.168.140.10 -- 192.168.140.253], [Sw9-Fa0/22], [],
 
+    // Sw5 -> 17
     rs(7)[212], rs(7)[РГ-150/Общие пользователи], [J212.1.1], [192.168.150.10 -- 192.168.150.253], [Sw5-Fa0/16], [],
                                                   [J212.1.2], [192.168.150.10 -- 192.168.150.253], [Sw10-Fa0/16], [],
                                                   [J212.2.1], [192.168.150.10 -- 192.168.150.253], [Sw5-Fa0/17], [],
@@ -660,6 +679,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                                   [J212.7.1], [192.168.150.10 -- 192.168.150.253], [Sw5-Fa0/22], [],
                                                   [J212.7.2], [192.168.150.10 -- 192.168.150.253], [Sw10-Fa0/22], [],
 
+    // Sw6 -> 15
     rs(5)[213], rs(5)[РГ-160/Общие пользователи], [J213.1.1], [192.168.160.10 -- 192.168.160.253], [Sw6-Fa0/19], [],
                                                   [J213.1.2], [192.168.160.10 -- 192.168.160.253], [Sw11-Fa0/19], [],
                                                   [J213.2.1], [192.168.160.10 -- 192.168.160.253], [Sw6-Fa0/20], [],
@@ -671,6 +691,7 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
                                                   [J213.5.1], [192.168.160.10 -- 192.168.160.253], [Sw6-Fa0/23], [],
                                                   [J213.5.2], [192.168.160.10 -- 192.168.160.253], [Sw11-Fa0/23], [],
 
+    // Sw6 -> 20
     rs(5)[213], rs(5)[РГ-170/Общие пользователи], [J213.6.1], [192.168.170.10 -- 192.168.170.253], [Sw6-Fa0/14], [],
                                                   [J213.6.2], [192.168.170.10 -- 192.168.170.253], [Sw11-Fa0/14], [],
                                                   [J213.7.1], [192.168.170.10 -- 192.168.170.253], [Sw6-Fa0/15], [],
@@ -684,6 +705,22 @@ Interface) магистрального коммутатора SW6 (MES3300-16F)
   )
 ) <tbl:adresses>
 #V()
+
+// Sw2 -(подкл)> 20 -(свободных)> 4 -(к магистрале)> 3
+// Sw3 -(подкл)> 17 -(свободных)> 5 -(к магистрале)> 4
+// Sw4 -(подкл)> 17 -(свободных)> 5 -(к магистрале)> 4
+// Sw5 -(подкл)> 17 -(свободных)> 5 -(к магистрале)> 4
+// Sw6 -(подкл)> 20 -(свободных)> 4 -(к магистрале)> 3
+//
+// 91 занято (+5 на магистральный)
+//
+// 18 свободных
+// 91 нужно
+//
+// 73 осталось
+// это минимум 4 доп коммутаторов
+//
+// Отбой - я просто заменил 12-и портовый магистральный коммутатор на 24-х портовый.
 
 Сводная информация о подсетях проектируемой сети представлена в
 @tbl:subnets[таблице]. Для каждого VLAN указаны адрес подсети, маска, адрес
@@ -1428,64 +1465,64 @@ ZBFW. Трафик, не соответствующий разрешённым �
 #section_header()[Разработка скриптов конфигурации коммуникационного оборудования]
 
 Добавление описанных VLAN в базу данных коммутаторов. В листинге представлены
-скрипты для конфигурации магистрального коммутатора Sw6.
+скрипты для конфигурации магистрального коммутатора Sw1.
 
-// Sw6 Vlan
+// Sw1 Vlan
 #V()
 ```
-Sw6(config)#vlan 10
-Sw6(config-vlan)#name Hardware
+Sw1(config)#vlan 10
+Sw1(config-vlan)#name Hardware
 
-Sw6(config)#vlan 11
-Sw6(config-vlan)#name Internal-Servers
+Sw1(config)#vlan 11
+Sw1(config-vlan)#name Internal-Servers
 
-Sw6(config)#vlan 20
-Sw6(config-vlan)#name Administration
+Sw1(config)#vlan 20
+Sw1(config-vlan)#name Administration
 
-Sw6(config)#vlan 30
-Sw6(config-vlan)#name Reception
+Sw1(config)#vlan 30
+Sw1(config-vlan)#name Reception
 
-Sw6(config)#vlan 40
-Sw6(config-vlan)#name Managment
+Sw1(config)#vlan 40
+Sw1(config-vlan)#name Managment
 
-Sw6(config)#vlan 50
-Sw6(config-vlan)#name Network-Managment
+Sw1(config)#vlan 50
+Sw1(config-vlan)#name Network-Managment
 
-Sw6(config)#vlan 60
-Sw6(config-vlan)#name Accounting
+Sw1(config)#vlan 60
+Sw1(config-vlan)#name Accounting
 
-Sw6(config)#vlan 70
-Sw6(config-vlan)#name IT(1)
+Sw1(config)#vlan 70
+Sw1(config-vlan)#name IT(1)
 
-Sw6(config)#vlan 80
-Sw6(config-vlan)#name IT(2)
+Sw1(config)#vlan 80
+Sw1(config-vlan)#name IT(2)
 
-Sw6(config)#vlan 90
-Sw6(config-vlan)#name IT(3)
+Sw1(config)#vlan 90
+Sw1(config-vlan)#name IT(3)
 
-Sw6(config)#vlan 100
-Sw6(config-vlan)#name IT(4)
+Sw1(config)#vlan 100
+Sw1(config-vlan)#name IT(4)
 
-Sw6(config)#vlan 110
-Sw6(config-vlan)#name Users(1)
+Sw1(config)#vlan 110
+Sw1(config-vlan)#name Users(1)
 
-Sw6(config)#vlan 120
-Sw6(config-vlan)#name Users(2)
+Sw1(config)#vlan 120
+Sw1(config-vlan)#name Users(2)
 
-Sw6(config)#vlan 130
-Sw6(config-vlan)#name Users(3)
+Sw1(config)#vlan 130
+Sw1(config-vlan)#name Users(3)
 
-Sw6(config)#vlan 140
-Sw6(config-vlan)#name Users(4)
+Sw1(config)#vlan 140
+Sw1(config-vlan)#name Users(4)
 
-Sw6(config)#vlan 150
-Sw6(config-vlan)#name Users(5)
+Sw1(config)#vlan 150
+Sw1(config-vlan)#name Users(5)
 
-Sw6(config)#vlan 160
-Sw6(config-vlan)#name Users(6)
+Sw1(config)#vlan 160
+Sw1(config-vlan)#name Users(6)
 
-Sw6(config)#vlan 170
-Sw6(config-vlan)#name Users(7)
+Sw1(config)#vlan 170
+Sw1(config-vlan)#name Users(7)
 ```
 #V()
 
@@ -1650,338 +1687,338 @@ Sw5(config-if)#switchport trunk allowed vlan 70,80,170,160
 
 Конфигурация транк портов для связи коммутаторов доступа с магистральным коммутатором.
 
-// Sw6 trunk
+// Sw1 trunk
 #V()
 ```
-Sw6(config)#interface FastEthernet0/5
-Sw6(config-if)#switchport trunk encapsulation dot1q
-Sw6(config-if)#switchport mode trunk
+Sw1(config)#interface FastEthernet0/5
+Sw1(config-if)#switchport trunk encapsulation dot1q
+Sw1(config-if)#switchport mode trunk
 
-Sw6(config)#interface FastEthernet0/6
-Sw6(config-if)#switchport trunk encapsulation dot1q
-Sw6(config-if)#switchport mode trunk
+Sw1(config)#interface FastEthernet0/6
+Sw1(config-if)#switchport trunk encapsulation dot1q
+Sw1(config-if)#switchport mode trunk
 
-Sw6(config)#interface FastEthernet0/7
-Sw6(config-if)#switchport trunk encapsulation dot1q
-Sw6(config-if)#switchport mode trunk
+Sw1(config)#interface FastEthernet0/7
+Sw1(config-if)#switchport trunk encapsulation dot1q
+Sw1(config-if)#switchport mode trunk
 
-Sw6(config)#interface FastEthernet0/8
-Sw6(config-if)#switchport trunk encapsulation dot1q
-Sw6(config-if)#switchport mode trunk
+Sw1(config)#interface FastEthernet0/8
+Sw1(config-if)#switchport trunk encapsulation dot1q
+Sw1(config-if)#switchport mode trunk
 
-Sw6(config)#interface FastEthernet0/9
-Sw6(config-if)#switchport trunk encapsulation dot1q
-Sw6(config-if)#switchport mode trunk
+Sw1(config)#interface FastEthernet0/9
+Sw1(config-if)#switchport trunk encapsulation dot1q
+Sw1(config-if)#switchport mode trunk
 ```
 #V()
 
 Кофигурация маршрутизации между VLAN на магистральном коммутаторе.
 
-// Sw6 vlan routing
+// Sw1 vlan routing
 #V()
 ```
-Sw6(config)#interface Vlan 10
-Sw6(config-if)#ip address 192.168.10.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config)#interface Vlan 10
+Sw1(config-if)#ip address 192.168.10.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config)#interface Vlan 11
-Sw6(config-if)#ip address 192.168.11.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config)#interface Vlan 11
+Sw1(config-if)#ip address 192.168.11.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config)#interface Vlan 20
-Sw6(config-if)#ip address 192.168.20.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config)#interface Vlan 20
+Sw1(config-if)#ip address 192.168.20.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 30
-Sw6(config-if)#ip address 192.168.30.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 30
+Sw1(config-if)#ip address 192.168.30.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 40
-Sw6(config-if)#ip address 192.168.40.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 40
+Sw1(config-if)#ip address 192.168.40.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 50
-Sw6(config-if)#ip address 192.168.50.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 50
+Sw1(config-if)#ip address 192.168.50.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 60
-Sw6(config-if)#ip address 192.168.60.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 60
+Sw1(config-if)#ip address 192.168.60.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 70
-Sw6(config-if)#ip address 192.168.70.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 70
+Sw1(config-if)#ip address 192.168.70.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 80
-Sw6(config-if)#ip address 192.168.80.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 80
+Sw1(config-if)#ip address 192.168.80.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 90
-Sw6(config-if)#ip address 192.168.90.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 90
+Sw1(config-if)#ip address 192.168.90.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 100
-Sw6(config-if)#ip address 192.168.100.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 100
+Sw1(config-if)#ip address 192.168.100.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 110
-Sw6(config-if)#ip address 192.168.110.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 110
+Sw1(config-if)#ip address 192.168.110.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 120
-Sw6(config-if)#ip address 192.168.120.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 120
+Sw1(config-if)#ip address 192.168.120.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 130
-Sw6(config-if)#ip address 192.168.130.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 130
+Sw1(config-if)#ip address 192.168.130.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 140
-Sw6(config-if)#ip address 192.168.140.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 140
+Sw1(config-if)#ip address 192.168.140.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 150
-Sw6(config-if)#ip address 192.168.150.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 150
+Sw1(config-if)#ip address 192.168.150.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 160
-Sw6(config-if)#ip address 192.168.160.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 160
+Sw1(config-if)#ip address 192.168.160.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#interface Vlan 170
-Sw6(config-if)#ip address 192.168.170.254 255.255.255.0
-Sw6(config-if)#no shutdown
-Sw6(config-if)#ip helper-address 192.168.11.4
+Sw1(config-if)#interface Vlan 170
+Sw1(config-if)#ip address 192.168.170.254 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#ip helper-address 192.168.11.4
 
-Sw6(config-if)#end
+Sw1(config-if)#end
 ```
 #V()
 
 Конфигурация ACL для всех коммутаторов.
 
 #V()
-// Sw6 ACL
+// Sw1 ACL
 ```
 ! VLAN 10: оборудование - доступ только внутри своего VLAN
-Sw6(config)#ip access-list extended ACL_VLAN10
-Sw6(config-ext-nacl)#deny ip any any
-Sw6(config)#interface Vlan 10
-Sw6(config-if)#ip access-group ACL_VLAN10 in
+Sw1(config)#ip access-list extended ACL_VLAN10
+Sw1(config-ext-nacl)#deny ip any any
+Sw1(config)#interface Vlan 10
+Sw1(config-if)#ip access-group ACL_VLAN10 in
 
 
 ! VLAN 11: серверы - доступ только внутри своего VLAN
-Sw6(config)#ip access-list extended ACL_VLAN11
-Sw6(config-ext-nacl)#deny ip any any
-Sw6(config)#interface Vlan 11
-Sw6(config-if)#ip access-group ACL_VLAN11 in
+Sw1(config)#ip access-list extended ACL_VLAN11
+Sw1(config-ext-nacl)#deny ip any any
+Sw1(config)#interface Vlan 11
+Sw1(config-if)#ip access-group ACL_VLAN11 in
 
 
 ! VLAN 20: администрация - доступ ко всем
-Sw6(config)#ip access-list extended ACL_VLAN20
-Sw6(config-ext-nacl)#permit ip any any
-Sw6(config)#interface Vlan 20
-Sw6(config-if)#ip access-group ACL_VLAN20 in
+Sw1(config)#ip access-list extended ACL_VLAN20
+Sw1(config-ext-nacl)#permit ip any any
+Sw1(config)#interface Vlan 20
+Sw1(config-if)#ip access-group ACL_VLAN20 in
 
 
 ! VLAN 30: приёмная -> серверы (HTTP/HTTPS/FTP/DNS/DHCP), 40, 60, 70-100, 110-170
-Sw6(config)#ip access-list extended ACL_VLAN30
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 80
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 443
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 21
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 20
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 53
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 53
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 67
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 68
-Sw6(config-ext-nacl)#permit ip any 192.168.40.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.60.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.70.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.80.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.90.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.100.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.110.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.120.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.130.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.140.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.150.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.160.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.170.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
-Sw6(config-ext-nacl)#deny ip any any
+Sw1(config)#ip access-list extended ACL_VLAN30
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 80
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 443
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 21
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 20
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 53
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 53
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 67
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 68
+Sw1(config-ext-nacl)#permit ip any 192.168.40.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.60.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.70.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.80.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.90.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.100.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.110.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.120.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.130.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.140.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.150.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.160.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.170.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
+Sw1(config-ext-nacl)#deny ip any any
 
-Sw6(config)#interface Vlan 30
-Sw6(config-if)#ip access-group ACL_VLAN30 in
+Sw1(config)#interface Vlan 30
+Sw1(config-if)#ip access-group ACL_VLAN30 in
 
 
 ! VLAN 40: руководство -> все кроме 10; к 11 только HTTP/HTTPS/FTP/DNS/DHCP
-Sw6(config)#ip access-list extended ACL_VLAN40
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 80
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 443
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 21
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 20
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 53
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 53
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 67
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 68
-Sw6(config-ext-nacl)#permit ip any 192.168.11.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.20.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.30.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.50.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.60.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.70.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.80.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.90.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.100.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.110.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.120.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.130.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.140.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.150.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.160.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.170.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
-Sw6(config-ext-nacl)#deny ip any any
+Sw1(config)#ip access-list extended ACL_VLAN40
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 80
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 443
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 21
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 20
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 53
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 53
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 67
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 68
+Sw1(config-ext-nacl)#permit ip any 192.168.11.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.20.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.30.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.50.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.60.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.70.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.80.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.90.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.100.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.110.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.120.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.130.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.140.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.150.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.160.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.170.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
+Sw1(config-ext-nacl)#deny ip any any
 
-Sw6(config)#interface Vlan 40
-Sw6(config-if)#ip access-group ACL_VLAN40 in
+Sw1(config)#interface Vlan 40
+Sw1(config-if)#ip access-group ACL_VLAN40 in
 
 
 ! VLAN 50: управление сетью -> все кроме 10
-Sw6(config)#ip access-list extended ACL_VLAN50
-Sw6(config-ext-nacl)#permit ip any 192.168.11.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.20.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.30.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.40.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.60.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.70.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.80.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.90.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.100.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.110.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.120.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.130.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.140.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.150.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.160.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.170.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
-Sw6(config-ext-nacl)#deny ip any any
+Sw1(config)#ip access-list extended ACL_VLAN50
+Sw1(config-ext-nacl)#permit ip any 192.168.11.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.20.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.30.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.40.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.60.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.70.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.80.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.90.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.100.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.110.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.120.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.130.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.140.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.150.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.160.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.170.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
+Sw1(config-ext-nacl)#deny ip any any
 
-Sw6(config)#interface Vlan 50
-Sw6(config-if)#ip access-group ACL_VLAN50 in
+Sw1(config)#interface Vlan 50
+Sw1(config-if)#ip access-group ACL_VLAN50 in
 
 
 ! VLAN 60: бухгалтерия -> серверы (HTTP/HTTPS/FTP/DNS/DHCP), 30, 40
-Sw6(config)#ip access-list extended ACL_VLAN60
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 80
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 443
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 21
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 20
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 53
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 53
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 67
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 68
-Sw6(config-ext-nacl)#permit ip any 192.168.30.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.40.0 0.0.0.255
-Sw6(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
-Sw6(config-ext-nacl)#deny ip any any
+Sw1(config)#ip access-list extended ACL_VLAN60
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 80
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 443
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 21
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 20
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 53
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 53
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 67
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 68
+Sw1(config-ext-nacl)#permit ip any 192.168.30.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.40.0 0.0.0.255
+Sw1(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
+Sw1(config-ext-nacl)#deny ip any any
 
-Sw6(config)#interface Vlan 60
-Sw6(config-if)#ip access-group ACL_VLAN60 in
+Sw1(config)#interface Vlan 60
+Sw1(config-if)#ip access-group ACL_VLAN60 in
 
 
 ! VLAN 70-100: технический персонал -> серверы (HTTP/HTTPS/FTP/DNS/DHCP)
-Sw6(config)#ip access-list extended ACL_VLAN_IT
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 80
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 443
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 21
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 20
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 53
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 53
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 67
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 68
-Sw6(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
-Sw6(config-ext-nacl)#deny ip any any
+Sw1(config)#ip access-list extended ACL_VLAN_IT
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 80
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 443
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 21
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 20
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 53
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 53
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 67
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 68
+Sw1(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
+Sw1(config-ext-nacl)#deny ip any any
 
-Sw6(config)#interface Vlan 70
-Sw6(config-if)#ip access-group ACL_VLAN_IT in
+Sw1(config)#interface Vlan 70
+Sw1(config-if)#ip access-group ACL_VLAN_IT in
 
-Sw6(config)#interface Vlan 80
-Sw6(config-if)#ip access-group ACL_VLAN_IT in
+Sw1(config)#interface Vlan 80
+Sw1(config-if)#ip access-group ACL_VLAN_IT in
 
-Sw6(config)#interface Vlan 90
-Sw6(config-if)#ip access-group ACL_VLAN_IT in
+Sw1(config)#interface Vlan 90
+Sw1(config-if)#ip access-group ACL_VLAN_IT in
 
-Sw6(config)#interface Vlan 100
-Sw6(config-if)#ip access-group ACL_VLAN_IT in
+Sw1(config)#interface Vlan 100
+Sw1(config-if)#ip access-group ACL_VLAN_IT in
 
 
 ! VLAN 110-170: общие пользователи -> серверы (HTTP/HTTPS/FTP/DNS/DHCP)
-Sw6(config)#ip access-list extended ACL_VLAN_USERS
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 80
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 443
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 21
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 20
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 53
-Sw6(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 53
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 67
-Sw6(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 68
-Sw6(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
-Sw6(config-ext-nacl)#deny ip any any
+Sw1(config)#ip access-list extended ACL_VLAN_USERS
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 80
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 443
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 21
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 20
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 53
+Sw1(config-ext-nacl)#permit tcp any 192.168.11.0 0.0.0.255 eq 53
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 67
+Sw1(config-ext-nacl)#permit udp any 192.168.11.0 0.0.0.255 eq 68
+Sw1(config-ext-nacl)#permit ip any 192.168.255.0 0.0.0.3
+Sw1(config-ext-nacl)#deny ip any any
 
-Sw6(config)#interface Vlan 110
-Sw6(config-if)#ip access-group ACL_VLAN_USERS in
+Sw1(config)#interface Vlan 110
+Sw1(config-if)#ip access-group ACL_VLAN_USERS in
 
-Sw6(config)#interface Vlan 120
-Sw6(config-if)#ip access-group ACL_VLAN_USERS in
+Sw1(config)#interface Vlan 120
+Sw1(config-if)#ip access-group ACL_VLAN_USERS in
 
-Sw6(config)#interface Vlan 130
-Sw6(config-if)#ip access-group ACL_VLAN_USERS in
+Sw1(config)#interface Vlan 130
+Sw1(config-if)#ip access-group ACL_VLAN_USERS in
 
-Sw6(config)#interface Vlan 140
-Sw6(config-if)#ip access-group ACL_VLAN_USERS in
+Sw1(config)#interface Vlan 140
+Sw1(config-if)#ip access-group ACL_VLAN_USERS in
 
-Sw6(config)#interface Vlan 150
-Sw6(config-if)#ip access-group ACL_VLAN_USERS in
+Sw1(config)#interface Vlan 150
+Sw1(config-if)#ip access-group ACL_VLAN_USERS in
 
-Sw6(config)#interface Vlan 160
-Sw6(config-if)#ip access-group ACL_VLAN_USERS in
+Sw1(config)#interface Vlan 160
+Sw1(config-if)#ip access-group ACL_VLAN_USERS in
 
-Sw6(config)#interface Vlan 170
-Sw6(config-if)#ip access-group ACL_VLAN_USERS in
+Sw1(config)#interface Vlan 170
+Sw1(config-if)#ip access-group ACL_VLAN_USERS in
 
 ```
 #V()
 
-Конфигурация маршрута между магистральным коммутатором Sw6 и маршрутизатором Rt.
+Конфигурация маршрута между магистральным коммутатором Sw1 и маршрутизатором Rt.
 
-// Sw6 -> Rt
+// Sw1 -> Rt
 #V()
 ```
-Sw6(config)#interface GigabitEthernet 0/1
-Sw6(config-if)#no switchport
-Sw6(config-if)#ip address 192.168.255.2 255.255.255.252
-Sw6(config-if)#no shutdown
-Sw6(config-if)#exit
+Sw1(config)#interface GigabitEthernet 0/1
+Sw1(config-if)#no switchport
+Sw1(config-if)#ip address 192.168.255.2 255.255.255.252
+Sw1(config-if)#no shutdown
+Sw1(config-if)#exit
 
-Sw6(config)#ip route 0.0.0.0 0.0.0.0 192.168.255.1
+Sw1(config)#ip route 0.0.0.0 0.0.0.0 192.168.255.1
 ```
 #V()
 
